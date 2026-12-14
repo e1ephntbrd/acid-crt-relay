@@ -1,6 +1,6 @@
 # 📺 Acid CRT Relay
 
-Real-time procedural acid CRT television powered by a **Rust** gRPC signal generator, bridged via a **PHP Swoole** coroutine WebSocket gateway to a pure **Vanilla JS** vintage HUD.
+Polyglot real-time procedural & live-relayed acid CRT television powered by **Rust** and **Go** gRPC workers, bridged via a **PHP Swoole** coroutine WebSocket gateway to a pure **Vanilla JS** vintage HUD.
 
 ![Rust](https://img.shields.io/badge/Rust-1.82+-DEA584?style=for-the-badge&logo=rust&logoColor=black)
 ![Go](https://img.shields.io/badge/Go-1.23+-00ADD8?style=for-the-badge&logo=go&logoColor=white)
@@ -84,7 +84,7 @@ The Go worker (`stream-relay`) supports primary and fallback live HLS playlists 
 
 * `make build` — Build images from scratch and start the cluster
 * `make up` — Start containers in detached mode
-* `make logs` — Follow live logs from Rust and Swoole services
+* `make logs` — Follow live logs from Rust, Go, and Swoole services
 * `make restart` — Restart active containers
 * `make down` — Stop and remove containers
 * `make clean` — Purge containers, networks, and volumes
