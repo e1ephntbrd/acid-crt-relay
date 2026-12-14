@@ -1,0 +1,18 @@
+# Rust
+/workers/rust-signal/target/
+**/*.rs.bk
+
+# PHP / Composer / Generated Protobuf
+/gateway/vendor/
+/gateway/src/Proto/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs & Env
+*.log
+.env

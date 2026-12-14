@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACID CRT RELAY // Vintage Telemetry</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="room-ambient">
+    <div class="tv-cabinet">
+        <!-- Дерев'яний корпус -->
+        <div class="tv-bezel">
+            <!-- Секція кінескопа -->
+            <div class="crt-housing">
+                <div class="crt-glass">
+                    <canvas id="crt-screen" width="320" height="240"></canvas>
+                    <div class="crt-scanlines"></div>
+                    <div class="crt-vignette"></div>
+                    <div class="crt-glare"></div>
+                    <div id="osd-overlay" class="osd-text">CH 01</div>
+                </div>
+                <div class="brand-badge">ZENITH-RUST // SWOOLE-MATIC</div>
+            </div>
+
+            <!-- Права панель керування -->
+            <div class="control-panel">
+                <div class="knob-group">
+                    <label>CHANNEL</label>
+                    <button id="knob-channel" class="rotary-knob" title="Switch Channel">
+                        <span class="knob-marker"></span>
+                    </button>
+                    <span id="label-channel" class="readout">01 PLASMA</span>
+                </div>
+
+                <div class="knob-group">
+                    <label>V-HOLD / FREQ</label>
+                    <button id="knob-freq" class="rotary-knob" title="Adjust Frequency">
+                        <span class="knob-marker"></span>
+                    </button>
+                    <span id="label-freq" class="readout">1.5 Hz</span>
+                </div>
+
+                <div class="knob-group">
+                    <label>HUE / PHASE</label>
+                    <button id="knob-hue" class="rotary-knob" title="Shift Color Phase">
+                        <span class="knob-marker"></span>
+                    </button>
+                    <span id="label-hue" class="readout">0.0 rad</span>
+                </div>
+
+                <!-- Решітка динаміка -->
+                <div class="speaker-grille"></div>
+
+                <!-- Індикатор живлення -->
+                <div class="power-row">
+                    <div id="power-led" class="led off"></div>
+                    <span id="conn-status" class="status-text">WARMING TUBES...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ніжки телевізора -->
+        <div class="tv-legs">
+            <div class="leg left"></div>
+            <div class="leg right"></div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

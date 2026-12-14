@@ -1,0 +1,20 @@
+syntax = "proto3";
+package crttv;
+
+service SignalGenerator {
+  // Server-side streaming: Swoole підписується на потік кадрів обраного каналу
+  rpc TuneChannel (TuneRequest) returns (stream VideoFrame);
+}
+
+message TuneRequest {
+  uint32 channel_id = 1;    // 1: Кислотна плазма, 2: Психоделічний тунель, 3: Білий шум (сніг)
+  float frequency = 2;      // Ручка підлаштування частоти (0.5 - 5.0)
+  float color_shift = 3;    // Ручка зсуву фази кольору (0.0 - 6.28)
+}
+
+message VideoFrame {
+  uint32 width = 1;         // 320
+  uint32 height = 2;        // 240
+  bytes rgba_pixels = 3;    // Сирий буфер RGBA (320 * 240 * 4 = 307 200 байт)
+  uint64 frame_number = 4;
+}

@@ -1,0 +1,30 @@
+services:
+  rust-signal:
+    build:
+      context: .
+      dockerfile: workers/rust-signal/Dockerfile
+    container_name: acid-rust-signal
+    expose:
+      - "50051"
+    networks:
+      - crt-net
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: acid-swoole-gateway
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./frontend:/app/public:ro
+      - ./gateway/src/server.php:/app/src/server.php:ro
+
+    depends_on:
+      - rust-signal
+    networks:
+      - crt-net
+
+networks:
+  crt-net:
+    driver: bridge

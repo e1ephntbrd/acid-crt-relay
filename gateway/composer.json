@@ -1,0 +1,13 @@
+{
+  "name": "e1ephntbrd/acid-crt-gateway",
+  "require": {
+    "php": "^8.3",
+    "google/protobuf": "^4.28"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crttv\\": "src/Proto/Crttv/",
+      "GPBMetadata\\": "src/Proto/GPBMetadata/"
+    }
+  }
+}
