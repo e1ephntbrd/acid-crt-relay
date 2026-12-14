@@ -17,4 +17,5 @@ message VideoFrame {
   uint32 height = 2;        // 240
   bytes rgba_pixels = 3;    // Сирий буфер RGBA (320 * 240 * 4 = 307 200 байт)
   uint64 frame_number = 4;
+  bytes jpeg_data = 5;
 }

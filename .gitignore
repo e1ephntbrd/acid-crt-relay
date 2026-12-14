@@ -2,9 +2,16 @@
 /workers/rust-signal/target/
 **/*.rs.bk
 
+# Go
+/workers/stream-relay/pb/
+/workers/stream-relay/stream-relay
+*.exe
+
 # PHP / Composer / Generated Protobuf
 /gateway/vendor/
 /gateway/src/Proto/
+/gateway/src/Crttv/
+/gateway/src/GPBMetadata/
 
 # OS & Editors
 .DS_Store

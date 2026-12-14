@@ -46,6 +46,7 @@ impl SignalGenerator for AcidSignalService {
                     height: HEIGHT,
                     rgba_pixels: pixels,
                     frame_number: frame_num,
+                    jpeg_data: Vec::new(),
                 };
 
                 if tx.send(Ok(frame)).await.is_err() {

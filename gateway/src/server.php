@@ -35,7 +35,14 @@ function startGrpcStream(Server $server, int $fd, array $params, array &$streams
     $streams[$fd] = $streamId;
 
     Coroutine::create(function () use ($server, $fd, $params, $streamId, &$streams) {
-        $client = new Client('rust-signal', 50051, false);
+        $channelId = (int)($params['channel'] ?? 1);
+
+        // Роутинг між воркерами за номером каналу
+        [$host, $port] = ($channelId === 4)
+            ? ['stream-relay', 50052]
+            : ['rust-signal', 50051];
+
+        $client = new Client($host, $port, false);
         $client->set([
             'timeout' => 5.0,
             'max_frame_size' => 2 * 1024 * 1024,
@@ -47,7 +54,7 @@ function startGrpcStream(Server $server, int $fd, array $params, array &$streams
         }
 
         $tuneReq = new TuneRequest();
-        $tuneReq->setChannelId((int)($params['channel'] ?? 1));
+        $tuneReq->setChannelId($channelId);
         $tuneReq->setFrequency((float)($params['freq'] ?? 1.5));
         $tuneReq->setColorShift((float)($params['shift'] ?? 0.0));
 
@@ -108,7 +115,11 @@ function startGrpcStream(Server $server, int $fd, array $params, array &$streams
                 $videoFrame->mergeFromString($rawProto);
 
                 if ($server->isEstablished($fd) && ($streams[$fd] ?? null) === $streamId) {
-                    $server->push($fd, $videoFrame->getRgbaPixels(), WEBSOCKET_OPCODE_BINARY);
+                    if (($jpeg = $videoFrame->getJpegData()) !== '') {
+                        $server->push($fd, "\x02" . $jpeg, WEBSOCKET_OPCODE_BINARY);
+                    } else {
+                        $server->push($fd, "\x01" . $videoFrame->getRgbaPixels(), WEBSOCKET_OPCODE_BINARY);
+                    }
                 }
             }
         }

@@ -9,6 +9,19 @@ services:
     networks:
       - crt-net
 
+  stream-relay:
+    build:
+      context: .
+      dockerfile: workers/stream-relay/Dockerfile
+    container_name: acid-stream-relay
+    environment:
+      - STREAM_URL=https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8
+      - FALLBACK_STREAM_URL=https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+    expose:
+      - "50052"
+    networks:
+      - crt-net
+
   gateway:
     build:
       context: .
@@ -19,9 +32,9 @@ services:
     volumes:
       - ./frontend:/app/public:ro
       - ./gateway/src/server.php:/app/src/server.php:ro
-
     depends_on:
       - rust-signal
+      - stream-relay
     networks:
       - crt-net
 

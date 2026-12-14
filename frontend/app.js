@@ -7,6 +7,7 @@ const CHANNELS = [
     { id: 1, name: '01 PLASMA' },
     { id: 2, name: '02 TUNNEL' },
     { id: 3, name: '03 STATIC' },
+    { id: 4, name: '04 LIVE' },
 ];
 
 const FREQ_STEPS = [0.8, 1.5, 2.4, 3.6, 4.8];
@@ -107,13 +108,31 @@ function connect() {
         sendTuneState();
     };
 
-    ws.onmessage = (event) => {
+    ws.onmessage = async (event) => {
         if (!(event.data instanceof ArrayBuffer)) return;
-        if (event.data.byteLength !== WIDTH * HEIGHT * 4) return;
 
-        const pixels = new Uint8ClampedArray(event.data);
-        const frame = new ImageData(pixels, WIDTH, HEIGHT);
-        ctx.putImageData(frame, 0, 0);
+        const view = new Uint8Array(event.data);
+        if (view.length < 2) return;
+
+        const frameType = view[0];
+        const payload = view.subarray(1);
+
+        if (frameType === 0x01) {
+            // Канали 1-3: сирий RGBA з Rust (307200 байт)
+            if (payload.byteLength !== WIDTH * HEIGHT * 4) return;
+            const imgData = new ImageData(
+                new Uint8ClampedArray(payload.buffer, payload.byteOffset, payload.byteLength),
+                WIDTH,
+                HEIGHT
+            );
+            ctx.putImageData(imgData, 0, 0);
+        } else if (frameType === 0x02) {
+            // Канал 4: стиснений JPEG з Go (~6-8 КБ)
+            const blob = new Blob([payload], { type: 'image/jpeg' });
+            const bitmap = await createImageBitmap(blob);
+            ctx.drawImage(bitmap, 0, 0, WIDTH, HEIGHT);
+            bitmap.close();
+        }
     };
 
     ws.onclose = () => {
